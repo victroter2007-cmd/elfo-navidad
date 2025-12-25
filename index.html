@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Laberinto del Elfo</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(#0b3d91, #021f4b);
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+canvas {
+  background: #e6f7ff;
+  border: 4px solid white;
+  margin-top: 10px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 60px 60px 60px;
+  grid-template-rows: 60px 60px 60px;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px;
+}
+
+button {
+  font-size: 24px;
+  border-radius: 12px;
+  border: none;
+}
+
+#win {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#box {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🧝‍♂️ El laberinto del Elfo</h2>
+<p>Encuentra a Papá Noel 🎅</p>
+
+<canvas id="c" width="360" height="360"></canvas>
+
+<div class="controls">
+  <div></div><button onclick="move(0,-1)">⬆️</button><div></div>
+  <button onclick="move(-1,0)">⬅️</button>
+  <div></div>
+  <button onclick="move(1,0)">➡️</button>
+  <div></div><button onclick="move(0,1)">⬇️</button><div></div>
+</div>
+
+<div id="win">
+  <div id="box">
+    <h2>🎅 ¡Feliz Navidad!</h2>
+    <p>Tu regalo es:</p>
+    <strong>FVAW-P3VQ6B-2EBY</strong>
+    <p>❄️ Disfrútalo ❄️</p>
+  </div>
+</div>
+
+<script>
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+const t = 36;
+
+const maze = [
+ [1,1,1,1,1,1,1,1,1,1],
+ [1,0,0,0,1,0,0,0,0,1],
+ [1,0,1,0,1,0,1,1,0,1],
+ [1,0,1,0,0,0,0,1,0,1],
+ [1,0,1,1,1,1,0,1,0,1],
+ [1,0,0,0,0,1,0,0,0,1],
+ [1,1,1,1,0,1,1,1,0,1],
+ [1,0,0,1,0,0,0,1,0,1],
+ [1,0,1,1,1,1,0,0,2,1],
+ [1,1,1,1,1,1,1,1,1,1]
+];
+
+let p = {x:1,y:1};
+
+function draw(){
+ ctx.clearRect(0,0,360,360);
+ for(let y=0;y<10;y++){
+  for(let x=0;x<10;x++){
+   ctx.fillStyle = maze[y][x]==1 ? "#fff" : "#cceeff";
+   ctx.fillRect(x*t,y*t,t,t);
+
+   if(maze[y][x]==2){
+     ctx.font="26px serif";
+     ctx.fillText("🎅",x*t+6,y*t+28);
+   }
+  }
+ }
+ ctx.font="26px serif";
+ ctx.fillText("🧝‍♂️",p.x*t+6,p.y*t+28);
+}
+
+function move(dx,dy){
+ const nx=p.x+dx, ny=p.y+dy;
+ if(maze[ny][nx]==1) return;
+ p.x=nx; p.y=ny;
+ if(maze[ny][nx]==2){
+  document.getElementById("win").style.display="flex";
+ }
+ draw();
+}
+
+draw();
+</script>
+
+</body>
+</html>
